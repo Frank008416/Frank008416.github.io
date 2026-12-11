@@ -1,0 +1,307 @@
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王忠轩 · 个人主页</title>
+<meta name="description" content="王忠轩的个人主页 —— 云南师范大学本科在读，关注具身智能、机器人、人工智能与开源技术。">
+<style>
+  :root{
+    --bg:#0b0f1a;
+    --bg-soft:#111827;
+    --card:#151d2e;
+    --line:rgba(148,163,184,.16);
+    --text:#e5eaf3;
+    --muted:#94a3b8;
+    --accent:#38bdf8;
+    --accent2:#818cf8;
+    --accent3:#34d399;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.75;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(56,189,248,.35)}
+
+  /* 背景光晕 */
+  .glow{position:fixed;border-radius:50%;filter:blur(120px);opacity:.22;pointer-events:none;z-index:0}
+  .glow-a{width:520px;height:520px;background:#0ea5e9;top:-160px;right:-120px}
+  .glow-b{width:460px;height:460px;background:#6366f1;bottom:-180px;left:-140px}
+
+  /* 导航 */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;
+    background:rgba(11,15,26,.72);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{font-weight:700;font-size:17px;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:26px}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 6vw}
+
+  /* Hero */
+  .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
+  .hero .hi{color:var(--accent);font-size:15px;letter-spacing:2px;margin-bottom:14px}
+  .hero h1{font-size:clamp(38px,7vw,64px);font-weight:800;line-height:1.2}
+  .hero h1 .grad{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .tagline{margin-top:18px;font-size:clamp(16px,2.6vw,20px);color:var(--muted);max-width:640px}
+  .hero .typed{color:var(--accent3);font-weight:600}
+  .cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent3);vertical-align:-2px;margin-left:2px;animation:blink 1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{
+    font-size:13px;color:var(--text);padding:6px 14px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(56,189,248,.06);
+  }
+  .hero-cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:11px 26px;border-radius:10px;font-size:14px;
+    text-decoration:none;transition:transform .15s,box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff;font-weight:600;box-shadow:0 8px 24px rgba(14,165,233,.25)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+
+  /* 区块 */
+  section{padding:72px 0}
+  .sec-title{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  .sec-title .num{font-family:ui-monospace,Consolas,monospace;color:var(--accent);font-size:14px}
+  .sec-title h2{font-size:26px;font-weight:700}
+  .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:26px 28px;transition:border-color .2s,transform .2s;
+  }
+  .card:hover{border-color:rgba(56,189,248,.4);transform:translateY(-3px)}
+
+  .about p{color:var(--muted);margin-bottom:14px}
+  .about p strong{color:var(--text)}
+
+  .grid{display:grid;gap:18px}
+  .grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+  .skill-card h3{font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .skill-card ul{list-style:none}
+  .skill-card li{color:var(--muted);font-size:14px;padding:5px 0 5px 18px;position:relative}
+  .skill-card li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
+
+  .exp-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .exp-head h3{font-size:17px}
+  .exp-head .role{color:var(--accent);font-size:13px}
+  .exp ul{list-style:none;margin-top:8px}
+  .exp li{color:var(--muted);font-size:14px;padding:5px 0 5px 18px;position:relative}
+  .exp li::before{content:"▹";position:absolute;left:0;color:var(--accent2)}
+
+  .edu-line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .edu-line .school{font-size:17px;font-weight:600}
+  .edu-line .time{color:var(--muted);font-size:13px;font-family:ui-monospace,Consolas,monospace}
+  .edu-major{color:var(--muted);font-size:14px;margin-top:6px}
+
+  .goal p{color:var(--muted)}
+  .goal .highlight{color:var(--accent3);font-weight:600}
+
+  .contact-box{text-align:center;padding:46px 28px}
+  .contact-box h3{font-size:22px;margin-bottom:10px}
+  .contact-box p{color:var(--muted);font-size:14px;margin-bottom:24px}
+  .mail{
+    display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:15px;
+    color:var(--accent);text-decoration:none;border:1px solid rgba(56,189,248,.35);
+    padding:12px 26px;border-radius:10px;background:rgba(56,189,248,.06);
+    transition:background .2s;
+  }
+  .mail:hover{background:rgba(56,189,248,.14)}
+
+  footer{
+    position:relative;z-index:1;text-align:center;padding:30px 6vw 40px;
+    color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:30px;
+  }
+
+  /* 滚动渐显 */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<nav>
+  <div class="logo">王忠轩<span>.dev</span></div>
+  <div class="nav-links">
+    <a href="#about">关于我</a>
+    <a href="#skills">技能与兴趣</a>
+    <a href="#experience">经历</a>
+    <a href="#goal">方向</a>
+    <a href="#contact">联系</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hi">你好，我是</div>
+    <h1>王忠轩<br><span class="grad">一名拥抱具身智能的大学生</span></h1>
+    <p class="tagline">
+      云南师范大学本科在读 · 会写 Python · 对
+      <span class="typed" id="typed">人工智能</span><span class="cursor"></span>
+      充满热情
+    </p>
+    <div class="chips">
+      <span class="chip">🤖 具身智能</span>
+      <span class="chip">🦾 机器人</span>
+      <span class="chip">🧠 人工智能</span>
+      <span class="chip">🌐 开源技术</span>
+      <span class="chip">🐍 Python</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">联系我</a>
+      <a class="btn btn-ghost" href="#about">了解更多 ↓</a>
+    </div>
+  </header>
+
+  <!-- 关于我 -->
+  <section id="about" class="reveal show">
+    <div class="sec-title"><span class="num">01</span><h2>关于我</h2></div>
+    <div class="card about">
+      <p>我是<strong>王忠轩</strong>，云南师范大学<strong>新能源材料与器件</strong>专业本科在读。虽然专业在材料方向，但我真正的热情在<strong>具身智能、机器人、人工智能与开源技术</strong>——我相信这一代大学生正站在机器人与 AI 走向物理世界的路口。</p>
+      <p>我掌握 <strong>Python</strong> 编程，具备基础的软件开发与代码理解能力，能看懂开源项目与技术内容，并愿意把它们准确地分享给身边的同学。</p>
+      <p>性格<strong>开朗外向</strong>，乐于交流；做事<strong>认真负责、沟通及时</strong>，答应的事情会按约定推进到位。</p>
+    </div>
+  </section>
+
+  <!-- 技能与兴趣 -->
+  <section id="skills" class="reveal">
+    <div class="sec-title"><span class="num">02</span><h2>技能与兴趣</h2></div>
+    <div class="grid grid-2">
+      <div class="card skill-card">
+        <h3><span class="dot" style="background:var(--accent)"></span>编程能力</h3>
+        <ul>
+          <li>Python 编程与基础软件开发</li>
+          <li>代码阅读与开源项目理解</li>
+          <li>技术内容的学习、消化与转述</li>
+        </ul>
+      </div>
+      <div class="card skill-card">
+        <h3><span class="dot" style="background:var(--accent2)"></span>技术兴趣</h3>
+        <ul>
+          <li>具身智能与机器人</li>
+          <li>人工智能与模型进展</li>
+          <li>开源项目、论文与技术社区</li>
+        </ul>
+      </div>
+      <div class="card skill-card">
+        <h3><span class="dot" style="background:var(--accent3)"></span>沟通与协作</h3>
+        <ul>
+          <li>开朗外向，乐于与同学交流</li>
+          <li>跨文化沟通与团队协作</li>
+          <li>社群运营与活动组织意愿</li>
+        </ul>
+      </div>
+      <div class="card skill-card">
+        <h3><span class="dot" style="background:#fbbf24"></span>工作方式</h3>
+        <ul>
+          <li>认真负责，执行力强</li>
+          <li>沟通及时，按约定推进任务</li>
+          <li>适应线上协作与校园活动节奏</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 经历 -->
+  <section id="experience" class="reveal">
+    <div class="sec-title"><span class="num">03</span><h2>教育与经历</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="edu-line">
+          <span class="school">云南师范大学 · 本科</span>
+          <span class="time">2026.09 – 2030.06（预计）</span>
+        </div>
+        <div class="edu-major">新能源材料与器件</div>
+      </div>
+      <div class="card exp">
+        <div class="exp-head">
+          <h3>新青年全球胜任力人才培养计划</h3>
+          <span class="role">学员</span>
+        </div>
+        <ul>
+          <li>参与全球胜任力培养项目，接受国际化视野与跨文化沟通方面的系统培养</li>
+          <li>与不同背景的同学协作交流，锻炼沟通表达与跨团队协作能力</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 方向 -->
+  <section id="goal" class="reveal">
+    <div class="sec-title"><span class="num">04</span><h2>当前方向</h2></div>
+    <div class="card goal">
+      <p>我正在申请<span class="highlight">自变量机器人「具亮校园大使」</span>，希望成为连接一线具身智能技术与校园同学的桥梁：运营校园兴趣社群、传播开源项目与技术内容、协助讲座与黑客松等活动落地，并把同学们的真实反馈带回社区。</p>
+      <p style="margin-top:12px">我的目标不只是"感兴趣"，而是<span class="highlight">动手了解、真诚传播</span>——和更多同学一起，看见机器人走进现实世界的过程。</p>
+    </div>
+  </section>
+
+  <!-- 联系 -->
+  <section id="contact" class="reveal">
+    <div class="sec-title"><span class="num">05</span><h2>联系我</h2></div>
+    <div class="card contact-box">
+      <h3>一起聊聊机器人与 AI？</h3>
+      <p>无论是技术交流、校园活动合作，还是社群共建，欢迎给我写信。</p>
+      <a class="mail" href="mailto:wangzhongxuan_0841@qq.com">wangzhongxuan_0841@qq.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 王忠轩 · 本页面为单文件静态网页，可直接部署到任意静态托管服务<br>
+  内容由 AI 生成
+</footer>
+
+<script>
+  // 打字机效果
+  (function(){
+    var words=["具身智能","机器人","人工智能","开源技术"];
+    var el=document.getElementById("typed");
+    var wi=0,ci=0,del=false;
+    function tick(){
+      var w=words[wi];
+      if(!del){
+        ci++;
+        el.textContent=w.slice(0,ci);
+        if(ci===w.length){del=true;setTimeout(tick,1400);return;}
+        setTimeout(tick,180);
+      }else{
+        ci--;
+        el.textContent=w.slice(0,ci);
+        if(ci===0){del=false;wi=(wi+1)%words.length;setTimeout(tick,350);return;}
+        setTimeout(tick,90);
+      }
+    }
+    tick();
+  })();
+  // 滚动渐显
+  (function(){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target);}});
+    },{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(n){io.observe(n);});
+  })();
+</script>
+
+
+</body></html>
